@@ -1,0 +1,285 @@
+:root {
+  --scheduler-bg: #f5f7fa;
+  --scheduler-grid-line: #d4dce6;
+  --scheduler-row-height: 44px;
+  --scheduler-header-height: 40px;
+  --task-bg: #2e6db4;
+  --task-color: #ffffff;
+  --task-radius: 6px;
+  --task-drag-shadow: 0 8px 16px rgba(17, 25, 40, 0.2);
+}
+
+.ss-root {
+  font-family: "Segoe UI", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  border: 1px solid #cfd8e3;
+  background: var(--scheduler-bg);
+  overflow: hidden;
+  color: #1f2a37;
+}
+
+.ss-header {
+  display: flex;
+  border-bottom: 1px solid var(--scheduler-grid-line);
+  background: #eef2f7;
+  height: var(--scheduler-header-height);
+}
+
+.ss-header-left {
+  box-sizing: border-box;
+  flex: 0 0 var(--row-header-width, 180px);
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border-right: 1px solid var(--scheduler-grid-line);
+  font-weight: 600;
+}
+
+.ss-header-timeline {
+  min-width: 0;
+  overflow: hidden;
+  flex: 1;
+}
+
+.ss-header-track {
+  display: flex;
+  position: relative;
+  height: 100%;
+}
+
+.ss-header-cell {
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #516075;
+}
+
+.ss-header-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--scheduler-grid-line);
+}
+
+.ss-body {
+  display: flex;
+  min-height: 420px;
+}
+
+.ss-rows {
+  box-sizing: border-box;
+  flex: 0 0 var(--row-header-width, 180px);
+  border-right: 1px solid var(--scheduler-grid-line);
+  overflow: hidden;
+  background: #fafbfd;
+}
+
+.ss-rows-inner {
+  will-change: transform;
+}
+
+.ss-row-label {
+  box-sizing: border-box;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--scheduler-grid-line);
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: #334155;
+}
+
+.ss-row-label.ss-row-no-task {
+  background: #f1f5f9;
+  color: #94a3b8;
+}
+
+.ss-row-indent {
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.ss-row-toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-right: 6px;
+  cursor: pointer;
+  font-size: 10px;
+  color: #64748b;
+  user-select: none;
+  transition: transform 150ms ease, color 150ms ease;
+  border-radius: 4px;
+  padding: 2px;
+}
+
+.ss-row-toggle:hover {
+  color: #334155;
+  background: #e2e8f0;
+}
+
+.ss-row-toggle.is-expanded {
+  transform: rotate(90deg);
+}
+
+.ss-row-toggle svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.ss-row-label-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ss-timeline-scroller {
+  position: relative;
+  overflow: auto;
+  flex: 1;
+  background: #ffffff;
+}
+
+.ss-grid {
+  position: relative;
+}
+
+.ss-row-bg {
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-bottom: 1px solid var(--scheduler-grid-line);
+}
+
+.ss-row-bg.ss-row-no-task-bg {
+  background: #f8fafc;
+}
+
+.ss-row-bg.is-reorder-target {
+  background: #e8f3ff;
+}
+
+.ss-col-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--scheduler-grid-line);
+}
+
+.ss-task {
+  position: absolute;
+  box-sizing: border-box;
+  height: calc(var(--row-height, 44px) - 10px);
+  top: 5px;
+  border-radius: var(--task-radius);
+  background: var(--task-bg);
+  color: var(--task-color);
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  cursor: grab;
+  user-select: none;
+  transition: box-shadow 120ms ease;
+}
+
+.ss-task.is-dragging {
+  box-shadow: var(--task-drag-shadow);
+  opacity: 0.92;
+}
+
+.ss-task-shadow {
+  position: absolute;
+  box-sizing: border-box;
+  border-radius: var(--task-radius);
+  background: rgba(46, 107, 180, 0.25);
+  border: 2px dashed rgba(46, 107, 180, 0.5);
+  pointer-events: none;
+  z-index: 5;
+}
+
+.ss-task-label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ss-task-resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  opacity: 0;
+  transition: opacity 100ms ease, background-color 100ms ease;
+}
+
+.ss-task-resize-start {
+  left: 0;
+  cursor: w-resize;
+  border-left: 2px solid rgba(255, 255, 255, 0.75);
+}
+
+.ss-task-resize-end {
+  right: 0;
+  cursor: e-resize;
+  border-right: 2px solid rgba(255, 255, 255, 0.75);
+}
+
+.ss-task:hover .ss-task-resize-handle {
+  opacity: 0.5;
+}
+
+.ss-task-resize-handle:hover {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.ss-tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  max-width: 280px;
+  transform: translateY(-100%);
+  margin-top: -8px;
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+
+.app-title {
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.app-subtitle {
+  margin: 0 0 14px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.app-log {
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #d8e1ee;
+  background: #fbfcfe;
+  border-radius: 8px;
+  font-family: "SFMono-Regular", Menlo, monospace;
+  font-size: 12px;
+  min-height: 56px;
+}
